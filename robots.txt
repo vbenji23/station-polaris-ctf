@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /archives-7f3a/
+Disallow: /commandement.html

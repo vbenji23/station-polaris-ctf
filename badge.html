@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge — Station Polaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Station Polaris</a>
+<nav class="nav"><a href="index.html">Accueil</a><a href="personnel.html?id=1">Personnel</a><a href="meteo.html">Relevés</a><a href="radio.html">Radio</a><a href="journal.html">Journal</a><a href="badge.html">Badge</a><a href="login.html">Connexion</a><a href="ctf.html">Tableau CTF</a></nav></header>
+<main>
+<h1>Contrôle des badges</h1>
+<p>Les portes de la station lisent un badge au format JWT. Le vôtre est stocké dans le navigateur (<code>localStorage.polaris_badge</code>) et reproduit ci-dessous.</p>
+<div class="card"><label for="tok">Badge</label><textarea id="tok" spellcheck="false"></textarea>
+<div class="row"><button id="go">Présenter le badge</button><button class="ghost" id="rst">Réinitialiser</button></div></div>
+<div id="out"></div>
+</main>
+<footer class="foot"><p>Station Polaris est une base fictive créée pour l'entraînement au CTF. Aucune donnée réelle.</p></footer>
+<script src="assets/polaris.js"></script>
+<script>{
+const DEF='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJpbnZpdGUiLCJyb2xlIjoidGVjaG5pY2llbiIsImJhc2UiOiJwb2xhcmlzIn0.rA3PFj7xG3L1Nint9muHdDTe62w87hWJc-RMmTJWTH0', BLOB='TPAFSyNi1qHskjp9ln70f7vF29so53Z362vT+xk=', SECRET='p0l4r!s-hbtrqigf5cbfpqbn4q6tak5x';
+const t=document.getElementById('tok'),o=document.getElementById('out');
+t.value=PL.ls.get('polaris_badge',DEF);
+const d=s=>JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));
+async function hmac(msg){const k=await crypto.subtle.importKey('raw',PL.enc(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',k,PL.enc(msg))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+document.getElementById('go').onclick=async()=>{
+ const tok=t.value.trim();PL.ls.set('polaris_badge',tok);
+ try{const [h,p,s]=tok.split('.');const H=d(h),P=d(p);
+  let valid=false;
+  if(String(H.alg).toLowerCase()==='none') valid=true;          // compatibilité anciens lecteurs...
+  else if(H.alg==='HS256') valid=(await hmac(h+'.'+p))===s;
+  if(!valid){o.innerHTML='<p class="alert">Signature invalide. Porte verrouillée.</p>';return}
+  if(P.role==='directeur') o.innerHTML='<div class="success">Porte du bureau de direction ouverte. '+PL.esc(await PL.unlock(BLOB,P.role))+'</div>';
+  else o.innerHTML='<p class="alert">Badge valide, mais le rôle <code>'+PL.esc(P.role)+'</code> n\'ouvre que les portes techniques.</p>';
+ }catch(e){o.innerHTML='<p class="alert">Badge illisible.</p>'}};
+document.getElementById('rst').onclick=()=>{t.value=DEF;PL.ls.set('polaris_badge',DEF);o.innerHTML=''};
+}</script>
+</body>
+</html>

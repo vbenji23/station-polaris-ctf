@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — Station Polaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Station Polaris</a>
+<nav class="nav"><a href="index.html">Accueil</a><a href="personnel.html?id=1">Personnel</a><a href="meteo.html">Relevés</a><a href="radio.html">Radio</a><a href="journal.html">Journal</a><a href="badge.html">Badge</a><a href="login.html">Connexion</a><a href="ctf.html">Tableau CTF</a></nav></header>
+<main>
+<h1>Connexion à l'intranet</h1>
+<form id="f" class="card" style="max-width:460px">
+<label for="u">Identifiant</label><input id="u" autocomplete="username">
+<label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password">
+<div class="row"><button>Se connecter</button></div>
+<p class="muted" style="margin-top:14px">Mot de passe oublié ? Pensez à quelque chose de personnel, comme d'habitude.</p>
+</form><div id="out"></div>
+</main>
+<footer class="foot"><p>Station Polaris est une base fictive créée pour l'entraînement au CTF. Aucune donnée réelle.</p></footer>
+<script src="assets/polaris.js"></script>
+<script>{
+const H='7e0d4ea33f4712c885babd9118e208f47dbfb842794d2766be3a5b63ef8389ac', BLOB='vIZCoN5K4OK0zCWPCi/jnz8/T2BCSOMEBss3f+PFaEc=';
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+ const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+ const o=document.getElementById('out');
+ if(await PL.sha256hex(u+':'+p)===H){o.innerHTML='<div class="success">Bienvenue '+PL.esc(u)+'. '+PL.esc(await PL.unlock(BLOB,p))+'</div>'}
+ else o.innerHTML='<p class="alert">Identifiants invalides.</p>';
+});}</script>
+</body>
+</html>

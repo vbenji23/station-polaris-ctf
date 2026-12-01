@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevés — Station Polaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Station Polaris</a>
+<nav class="nav"><a href="index.html">Accueil</a><a href="personnel.html?id=1">Personnel</a><a href="meteo.html">Relevés</a><a href="radio.html">Radio</a><a href="journal.html">Journal</a><a href="badge.html">Badge</a><a href="login.html">Connexion</a><a href="ctf.html">Tableau CTF</a></nav></header>
+<main>
+<h1>Relevés des stations automatiques</h1>
+<form id="f" class="card"><label for="q">Nom de la station</label><input id="q" placeholder="ex. ALPHA-1">
+<div class="row"><button>Rechercher</button></div></form>
+<p class="muted">Requête exécutée :</p><pre id="sql">SELECT * FROM releves WHERE station = '' AND classifie = 0;</pre>
+<div class="scroll"><table><thead><tr><th>Station</th><th>Temp.</th><th>Vent</th><th>Statut</th></tr></thead><tbody id="res"></tbody></table></div>
+</main>
+<footer class="foot"><p>Station Polaris est une base fictive créée pour l'entraînement au CTF. Aucune donnée réelle.</p></footer>
+<script src="assets/polaris.js"></script>
+<script>{
+const DB=[
+ {s:'ALPHA-1',t:'-31,2 °C',v:'42 km/h',st:'OK',c:0},{s:'BRAVO-2',t:'-28,7 °C',v:'18 km/h',st:'OK',c:0},
+ {s:'CHARLIE-3',t:'-35,9 °C',v:'61 km/h',st:'Givre capteur',c:0},{s:'DELTA-4',t:'-26,4 °C',v:'9 km/h',st:'OK',c:0},
+ {s:'SIGMA-0',t:'—',v:'—',st:'GQKIJlR6X7Rg1px/szvQZSkmAzoy+2q4cAE=',c:1,k:'SIGMA-0'}];
+const q=document.getElementById('q'),sql=document.getElementById('sql'),res=document.getElementById('res');
+const row=async r=>`<tr><td>${PL.esc(r.s)}</td><td class="num">${PL.esc(r.t)}</td><td class="num">${PL.esc(r.v)}</td><td>${PL.esc(r.k?await PL.unlock(r.st,r.k):r.st)}</td></tr>`;
+async function run(input){
+ sql.textContent=`SELECT * FROM releves WHERE station = '${input}' AND classifie = 0;`;
+ let rows;
+ const taut=/'\s*or\s*('?)(\w+)\1\s*=\s*\1\2\1?/i;
+ const m=input.match(taut);
+ const quotes=(input.match(/'/g)||[]).length;
+ if(m){
+   const after=input.slice(input.search(taut)+m[0].length);
+   if(/^\s*(--|#)/.test(after)) rows=DB;                       // le commentaire neutralise "AND classifie = 0"
+   else if(quotes%2===1 || /^'?\s*$/.test(after)) rows=DB.filter(r=>!r.c); // la condition AND reste appliquée
+   else return err();
+ } else if(quotes%2===1) return err();
+ else rows=DB.filter(r=>!r.c && r.s===input);
+ res.innerHTML=rows.length?(await Promise.all(rows.map(row))).join(''):'<tr><td colspan="4" class="muted">Aucun résultat.</td></tr>';
+}
+function err(){res.innerHTML='<tr><td colspan="4" class="bad">ERROR 1064 (42000): You have an error in your SQL syntax near \''+PL.esc(q.value)+'\'</td></tr>'}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run(q.value)});
+run('ALPHA-1');q.value='ALPHA-1';
+}</script>
+</body>
+</html>

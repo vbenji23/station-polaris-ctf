@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil — Station Polaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Station Polaris</a>
+<nav class="nav"><a href="index.html">Accueil</a><a href="personnel.html?id=1">Personnel</a><a href="meteo.html">Relevés</a><a href="radio.html">Radio</a><a href="journal.html">Journal</a><a href="badge.html">Badge</a><a href="login.html">Connexion</a><a href="ctf.html">Tableau CTF</a></nav></header>
+<main>
+<!-- TODO(l.moreau) : retirer avant la mise en prod !
+     Code de vérification de l'intranet : POLARIS{c0mm3nt41r3s_b4v4rds} -->
+<section class="hero">
+  <div>
+    <h1>Station Polaris</h1>
+    <p>Base de recherche scientifique installée sur la banquise, à 78° Nord. Huit chercheurs y étudient la glace, le climat et les aurores boréales, ravitaillés par le brise-glace <strong>Boréalis</strong>.</p>
+    <p class="muted">Cet intranet est une cible d'entraînement : il est volontairement vulnérable. Treize flags au format <code>POLARIS{...}</code> sont cachés dans le site.</p>
+    <div class="row"><a href="ctf.html"><button>Ouvrir le tableau CTF</button></a><a href="personnel.html?id=1"><button class="ghost">Annuaire du personnel</button></a></div>
+  </div>
+  <svg viewBox="0 0 640 400" role="img" aria-label="Aurore boréale au-dessus des dômes de la Station Polaris">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030a12"/><stop offset="1" stop-color="#0d2236"/></linearGradient>
+<linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fa8" stop-opacity="0"/><stop offset=".35" stop-color="#4ff0b0" stop-opacity=".75"/><stop offset="1" stop-color="#4ff0b0" stop-opacity="0"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecf8"/><stop offset="1" stop-color="#8fb2cc"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f4fc"/><stop offset="1" stop-color="#7d9cb6"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="60" r="1.3"/><circle cx="210" cy="22" r="1"/><circle cx="330" cy="50" r=".9"/><circle cx="470" cy="28" r="1.2"/><circle cx="590" cy="70" r="1"/><circle cx="560" cy="18" r=".8"/><circle cx="280" cy="90" r=".8"/></g>
+<g class="curtain"><path d="M-20 60 C120 20 200 160 330 90 S540 40 680 120 L680 260 C540 190 430 250 330 220 S110 170 -20 230Z" fill="url(#aur)"/>
+<path d="M40 40 C180 90 260 10 380 60 S560 110 660 50 L660 170 C560 200 470 140 380 170 S170 120 40 160Z" fill="url(#aur)" opacity=".55"/></g>
+<path d="M0 300 L90 220 L150 265 L230 190 L320 270 L400 210 L470 260 L560 200 L640 250 L640 400 L0 400Z" fill="#183049"/>
+<path d="M0 330 C160 300 300 320 640 300 L640 400 L0 400Z" fill="url(#snow)"/>
+<ellipse cx="250" cy="340" rx="70" ry="8" fill="#5f7f99" opacity=".5"/>
+<path d="M185 338 A65 65 0 0 1 315 338Z" fill="url(#dome)"/>
+<path d="M330 342 A42 42 0 0 1 414 342Z" fill="url(#dome)"/>
+<rect x="232" y="318" width="30" height="20" rx="3" fill="#1b3a55"/><rect x="236" y="322" width="22" height="8" fill="#ffc857" opacity=".85"/>
+<line x1="460" y1="342" x2="460" y2="250" stroke="#c9dbe9" stroke-width="3"/><line x1="440" y1="270" x2="480" y2="270" stroke="#c9dbe9" stroke-width="2"/><circle cx="460" cy="248" r="4" fill="#ff6fa8"/>
+</svg>
+</section>
+<section class="grid">
+  <div class="card"><h3>Relevés météo</h3><p class="muted">Consultez les relevés des stations automatiques réparties sur la banquise.</p><a href="meteo.html">Rechercher une station →</a></div>
+  <div class="card"><h3>Salle radio</h3><p class="muted">Transmissions interceptées et messages chiffrés du convoi.</p><a href="radio.html">Écouter →</a></div>
+  <div class="card"><h3>Photo du mois</h3><img src="assets/aurore.png" alt="Aurore boréale vue depuis la station" style="width:100%;border-radius:10px"><p class="muted">Aurore du 14 novembre. <a href="assets/aurore.png" download>Télécharger l'original</a></p></div>
+</section>
+<section class="card" style="margin-top:24px">
+  <h3>Procédure d'urgence</h3>
+  <p>En cas de perte de liaison satellite, basculer sur la fréquence de secours :</p>
+  <pre>NDM0MjU5NGU0NTU2NDY3YjcxMzM3MDMwNzEzNDc0MzM1ZjMzNjE1ZjcwNzUzNDMxNjEzMzdk</pre>
+  <p class="muted">Encodé selon la procédure n°13. Trois couches, comme une combinaison grand froid.</p>
+</section>
+</main>
+<footer class="foot"><p>Station Polaris est une base fictive créée pour l'entraînement au CTF. Aucune donnée réelle.</p></footer>
+<script src="assets/polaris.js"></script>
+<script>{ if(!PL.getCookie('role')) PL.setCookie('role','visiteur'); }</script>
+</body>
+</html>

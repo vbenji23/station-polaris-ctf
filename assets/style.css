@@ -1,0 +1,55 @@
+/* VOICE: intranet d'une base arctique, sobre et technique, nuit polaire
+   IDEA: le terminal de la station, sous une aurore boréale
+   PICTURE: scène SVG d'aurore au-dessus des dômes de la base
+   COLOUR+TYPE: nuit #08131f, aurore #4ff0b0, glace #a9dcff, alerte #ff6fa8 ; Chakra Petch + IBM Plex
+   LAYOUT: bandeau, colonnes de cartes, terminal en monospace */
+:root{color-scheme:dark;--bg:#08131f;--panel:#0f2133;--panel2:#132a40;--ink:#e6f1fa;--mute:#8fa9bf;--line:#21405c;--aur:#4ff0b0;--ice:#a9dcff;--hot:#ff6fa8;--warn:#ffc857}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ice)}a:hover{color:var(--aur)}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+code,pre,kbd,.mono{font-family:"IBM Plex Mono",monospace}
+code{overflow-wrap:anywhere;background:#0b1a29;padding:1px 6px;border-radius:4px;color:var(--aur)}
+pre{overflow-x:auto;background:#050d16;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;line-height:1.5}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:#06101a}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.brand{display:flex;gap:10px;align-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--aur);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--ink)}
+.nav a[href$="ctf.html"]{color:var(--bg);background:var(--aur);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px max(5vw,16px);text-align:center}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.muted{color:var(--mute)}
+.ok{color:var(--aur)}.bad{color:var(--hot)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,textarea,select{width:100%;font:16px "IBM Plex Mono",monospace;background:#06101a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--aur);outline-offset:2px}
+button{font:600 16px "IBM Plex Sans",system-ui,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--aur);color:#04140d;cursor:pointer}
+button.ghost{background:transparent;color:var(--ice);border:1px solid var(--line)}
+button:hover{filter:brightness(1.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.alert{border-left:4px solid var(--hot);background:#2a1424;padding:14px 16px;border-radius:8px;margin:16px 0}
+.success{border-left:4px solid var(--aur);background:#0d2a22;padding:14px 16px;border-radius:8px;margin:16px 0;font-family:"IBM Plex Mono";overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;margin-bottom:40px}
+.hero svg{width:100%;height:auto;border-radius:18px;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.d1{color:var(--aur);border-color:#1f6b52}.d2{color:var(--warn);border-color:#6b5520}.d3{color:var(--hot);border-color:#6b2347}
+.bar{height:10px;background:#06101a;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--aur),var(--ice));transition:width .6s}
+.chal.solved{border-color:#1f6b52;background:linear-gradient(180deg,#0f2a26,var(--panel))}
+details summary{cursor:pointer;color:var(--ice);margin-top:10px}
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font:700 22px "Chakra Petch",sans-serif;color:var(--aur)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}
+.curtain{animation:sway 9s ease-in-out infinite}
